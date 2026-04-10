@@ -1,0 +1,27 @@
+@model IEnumerable<AvisFormation.WebUi.Models.StoreItemViewModel>
+
+@{
+    ViewBag.Title = "Store";
+}
+
+<div class="jumbotron">
+    <h1>Store</h1>
+    <p class="lead">Choisissez une formation et commencez à apprendre dès aujourd'hui.</p>
+</div>
+
+<div class="row">
+    @foreach (var item in Model)
+    {
+        <div class="col-sm-6 col-md-3">
+            <div class="thumbnail">
+                <div class="caption">
+                    <span class="label label-primary">@item.Category</span>
+                    <h3>@item.Name</h3>
+                    <p>@item.Description</p>
+                    <p><strong>@item.Price.ToString("0.00") €</strong></p>
+                    <p><a href="#" class="btn btn-success" role="button">Ajouter au panier</a></p>
+                </div>
+            </div>
+        </div>
+    }
+</div>
